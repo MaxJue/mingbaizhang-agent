@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>明白账 Agent — 分期真实利率 / 租房合同排雷 / 裁员赔偿精算</title>
+  <meta name="description" content="让普通人不再糊涂吃亏的生活维权精算助手：一键揭穿分期网贷真实年化 IRR、逐条排查租房霸王条款与《民法典》依据、精算 N/N+1/2N 离职补偿与取证清单。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="pill">生活精算 Agent · 本地隐私零上传</span>
+      </div>
+      <h1>明白账 · 消费与职场维权助手</h1>
+      <p>算清每一笔暗藏费率、看穿每一条霸王条款、拿足每一分法定补偿</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="irr">分期照妖镜</button>
+      <button class="tab" data-tab="lease">租房合同排雷</button>
+      <button class="tab" data-tab="severance">裁员赔偿精算</button>
+    </nav>
+
+    <!-- 1. IRR -->
+    <section class="panel active" id="panel-irr">
+      <div class="card">
+        <div class="card-head">
+          <h2>分期 / 消费贷真实年化 IRR 照妖镜</h2>
+          <div class="sample-row">
+            <button type="button" class="chip" id="sample-irr-1">示例：宣称年化8%分期</button>
+            <button type="button" class="chip" id="sample-irr-2">示例：含前置服务费网贷</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label><span>合同借款本金 (元)</span><input id="irr-p" type="number" value="10000" min="1" /></label>
+          <label><span>分期期数 (月)</span><input id="irr-n" type="number" value="12" min="1" max="600" /></label>
+          <label><span>每期实际还款 (元)</span><input id="irr-a" type="number" value="900" min="1" /></label>
+          <label><span>前置手续费/砍头息 (元)</span><input id="irr-f" type="number" value="0" min="0" /></label>
+        </div>
+        <button type="button" class="btn-main" id="btn-irr">立即揭穿真实年化利率</button>
+      </div>
+      <div id="out-irr"></div>
+    </section>
+
+    <!-- 2. Lease -->
+    <section class="panel" id="panel-lease">
+      <div class="card">
+        <div class="card-head">
+          <h2>租房合同逐条排雷 & 维权话术</h2>
+          <div class="sample-row">
+            <button type="button" class="chip" id="sample-lease-bad">载入高风险霸王合同示例</button>
+            <button type="button" class="chip" id="sample-lease-ok">载入规范合同示例</button>
+          </div>
+        </div>
+        <textarea id="lease-text" rows="7" placeholder="粘贴租房合同文本（支持直接贴违约、押金、水电、维修、退租段落）…"></textarea>
+        <button type="button" class="btn-main" id="btn-lease">开始逐条排雷</button>
+      </div>
+      <div id="out-lease"></div>
+    </section>
+
+    <!-- 3. Severance -->
+    <section class="panel" id="panel-severance">
+      <div class="card">
+        <div class="card-head">
+          <h2>离职 / 裁员法定补偿精算（N / N+1 / 2N）</h2>
+          <div class="sample-row">
+            <button type="button" class="chip" id="sample-sev-1">示例：工作2年7个月 N+1</button>
+            <button type="button" class="chip" id="sample-sev-2">示例：高薪封顶违法辞退 2N</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label><span>税前12个月平均工资 (元)</span><input id="sv-wage" type="number" value="10000" min="1" /></label>
+          <label><span>在职总月数 (月)</span><input id="sv-months" type="number" value="31" min="1" /></label>
+          <label><span>当地社平工资参考 (元)</span><input id="sv-avg" type="number" value="12000" min="1000" /></label>
+          <label>
+            <span>解除情形</span>
+            <select id="sv-type">
+              <option value="n_plus_1">无过失辞退且未提前30天通知 (N+1)</option>
+              <option value="n">协商一致/合法裁员/到期不续 (N)</option>
+              <option value="2n">违法解除劳动合同赔偿金 (2N)</option>
+            </select>
+          </label>
+          <label><span>未休年假天数 (按300%折算)</span><input id="sv-leave" type="number" value="3" min="0" /></label>
+          <label><span>未结加班小时数 (1.5倍参考)</span><input id="sv-ot" type="number" value="0" min="0" /></label>
+        </div>
+        <button type="button" class="btn-main" id="btn-sev">计算法定赔偿 & 生成取证清单</button>
+      </div>
+      <div id="out-sev"></div>
+    </section>
+
+    <footer class="foot">
+      本工具全部逻辑与计算均在浏览器本地完成，不上传任何合同或薪资隐私。结果基于公开数学公式与《民法典》《劳动合同法》条文提供辅助精算与自查参考，不构成正式法律意见。
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
